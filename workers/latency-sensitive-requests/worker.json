@@ -1,0 +1,15 @@
+{
+  "taskQueue": "workers.interactive-requests.v1",
+  "workflows": {
+    "provisionPersonalMailboxWorkflow": "mailbox/workflows/personal"
+  },
+  "activities": {
+    "prepareMailboxProvisioning": "mailbox/activities/prepare",
+    "provisionMailbox": "mailbox/activities/provision",
+    "checkMailboxReadiness": "mailbox/activities/readiness",
+    "configureMailbox": "mailbox/activities/configure"
+  },
+  "workflowSlots": 8,
+  "activitySlots": 4,
+  "localReplicas": 1
+}

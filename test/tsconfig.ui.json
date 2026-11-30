@@ -1,0 +1,4 @@
+{
+  "extends": "../viewer/tsconfig.json",
+  "include": ["viewer/*.ui.test.tsx"]
+}

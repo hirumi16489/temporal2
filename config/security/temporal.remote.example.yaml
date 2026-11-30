@@ -1,0 +1,95 @@
+# Single-machine mTLS PoC using the existing custom temporal-mtls binary.
+# Replace temporal.example.internal with the actual DNS name in server.crt SAN.
+# Paths are relative to the PROCESS WORKING DIRECTORY, not this YAML file.
+# Requires an initialized SQLite database from the SAME custom server version.
+# Do not use this SQLite configuration for a production deployment.
+log:
+  stdout: true
+  level: info
+
+persistence:
+  defaultStore: mailbox
+  visibilityStore: mailbox
+  numHistoryShards: 1
+  datastores:
+    mailbox:
+      sql:
+        pluginName: sqlite
+        databaseName: ./data/temporal.db
+        connectAttributes:
+          mode: rwc
+
+global:
+  membership:
+    maxJoinDuration: 30s
+    broadcastAddress: 127.0.0.1
+  tls:
+    frontend:
+      server:
+        certFile: ./certs/server.crt
+        keyFile: ./certs/server.key
+        clientCaFiles:
+          - ./certs/ca.crt
+        requireClientAuth: true
+    systemWorker:
+      certFile: ./certs/system.crt
+      keyFile: ./certs/system.key
+      client:
+        serverName: temporal.example.internal
+        rootCaFiles:
+          - ./certs/ca.crt
+
+services:
+  frontend:
+    rpc:
+      grpcPort: 7233
+      membershipPort: 6933
+      bindOnIP: 0.0.0.0
+  matching:
+    rpc:
+      grpcPort: 7235
+      membershipPort: 6935
+      bindOnIP: 127.0.0.1
+  history:
+    rpc:
+      grpcPort: 7234
+      membershipPort: 6934
+      bindOnIP: 127.0.0.1
+  worker:
+    rpc:
+      grpcPort: 7239
+      membershipPort: 6939
+      bindOnIP: 127.0.0.1
+
+# Internal system worker connects to this machine through the TLS frontend.
+publicClient:
+  hostPort: 127.0.0.1:7233
+
+clusterMetadata:
+  enableGlobalNamespace: false
+  failoverVersionIncrement: 10
+  masterClusterName: active
+  currentClusterName: active
+  clusterInformation:
+    active:
+      enabled: true
+      initialFailoverVersion: 1
+      rpcName: frontend
+      rpcAddress: temporal.example.internal:7233
+      # Matches the database initialized by this project's demo.go.
+      clusterId: 39e5a296-2b44-4e8b-8cf1-62f41425fc1d
+
+dcRedirectionPolicy:
+  policy: noop
+
+archival:
+  history:
+    state: disabled
+  visibility:
+    state: disabled
+namespaceDefaults:
+  archival:
+    history:
+      state: disabled
+    visibility:
+      state: disabled

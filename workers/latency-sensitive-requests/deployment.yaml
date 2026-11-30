@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: temporal-worker-latency-sensitive-requests
+  labels:
+    app.kubernetes.io/name: temporal-worker
+    app.kubernetes.io/instance: latency-sensitive-requests
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: temporal-worker
+      app.kubernetes.io/instance: latency-sensitive-requests
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: temporal-worker
+        app.kubernetes.io/instance: latency-sensitive-requests
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: worker
+          image: registry.example.com/temporal-worker-latency-sensitive-requests:0.8.0
+          command: ['node', 'build/backend/src/platform/worker-runtime/main.js']
+          args: ['latency-sensitive-requests']
+          envFrom:
+            - configMapRef:
+                name: temporal-worker-environment
+          env:
+            - name: WORKER_HEALTH_PORT
+              value: '8080'
+          ports:
+            - name: health
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: health
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: '250m'
+              memory: '512Mi'
+            limits:
+              cpu: '1'
+              memory: '1Gi'
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false

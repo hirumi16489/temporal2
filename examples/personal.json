@@ -1,0 +1,11 @@
+{
+  "requestId": "example-personal",
+  "identity": "personal@example.invalid",
+  "kind": "PERSONAL",
+  "displayName": "Demo personal",
+  "configuration": {
+    "aliases": [],
+    "retention": "standard",
+    "owner": "demo-owner"
+  }
+}

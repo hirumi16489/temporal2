@@ -1,0 +1,28 @@
+{
+  "taskQueue": "workers.bulk-requests.v1",
+  "workflows": {
+    "provisionRoomMailboxWorkflow": "mailbox/workflows/room",
+    "provisionRoomMailboxSetWorkflow": "mailbox/workflows/room-set",
+    "provisionPersonalMailboxBatchedWorkflow": "mailbox/workflows/batched-personal",
+    "prepareMailboxInBatchWorkflow": "mailbox/workflows/batched-personal",
+    "provisionMailboxInBatchWorkflow": "mailbox/workflows/batched-personal",
+    "checkMailboxReadinessInBatchWorkflow": "mailbox/workflows/batched-personal",
+    "configureMailboxInBatchWorkflow": "mailbox/workflows/batched-personal",
+    "mailboxActivityBatcherWorkflow": "mailbox/workflows/activity-batcher",
+    "provisionGroupMailboxWorkflow": "mailbox/workflows/group"
+  },
+  "activities": {
+    "prepareMailboxProvisioning": "mailbox/activities/prepare",
+    "provisionMailbox": "mailbox/activities/provision",
+    "checkMailboxReadiness": "mailbox/activities/readiness",
+    "configureMailbox": "mailbox/activities/configure",
+    "prepareMailboxProvisioningBatch": "mailbox/activities/batch",
+    "provisionMailboxBatch": "mailbox/activities/batch",
+    "checkMailboxReadinessBatch": "mailbox/activities/batch",
+    "configureMailboxBatch": "mailbox/activities/batch",
+    "provisionMailboxDistributionGroup": "mailbox/activities/distribution-group"
+  },
+  "workflowSlots": 8,
+  "activitySlots": 2,
+  "localReplicas": 1
+}

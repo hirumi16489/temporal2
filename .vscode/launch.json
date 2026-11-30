@@ -1,0 +1,67 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Local mailbox simulator",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/build/backend/demo/src/simulator/main.js",
+      "args": [],
+      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/build/backend/**/*.js"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Latency-sensitive requests worker",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/build/backend/demo/src/runtime/worker.js",
+      "args": ["latency-sensitive-requests"],
+      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/build/backend/**/*.js"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Bulk worker",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/build/backend/demo/src/runtime/worker.js",
+      "args": ["bulk"],
+      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "sourceMaps": true,
+      "outFiles": ["${workspaceFolder}/build/backend/**/*.js"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Browser viewer server",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/viewer/server.mjs",
+      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Local: all application processes",
+      "configurations": [
+        "Local mailbox simulator",
+        "Latency-sensitive requests worker",
+        "Bulk worker",
+        "Browser viewer server"
+      ],
+      "preLaunchTask": "build",
+      "stopAll": true
+    }
+  ]
+}

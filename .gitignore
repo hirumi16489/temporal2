@@ -1,0 +1,17 @@
+node_modules/
+build/
+**/*.tsbuildinfo
+.data/
+.tools/
+.env
+*.log
+coverage/
+*.zip
+
+playwright-report/
+test-results/
+
+# Generated local PKI and private material
+*.key
+*.csr
+*.srl

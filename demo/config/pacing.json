@@ -1,0 +1,10 @@
+{
+  "presentation": {
+    "minimumActivityMs": 15000,
+    "maximumActivityMs": 30000
+  },
+  "fast": {
+    "minimumActivityMs": 0,
+    "maximumActivityMs": 0
+  }
+}
