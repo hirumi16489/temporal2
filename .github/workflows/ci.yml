@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run ci
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: src/platform/temporal-server/go.mod
+          cache-dependency-path: src/platform/temporal-server/go.sum
+      - run: npm run test:security
+
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

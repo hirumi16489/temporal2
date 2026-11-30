@@ -1,0 +1,24 @@
+{
+  "namespace": "default",
+  "workflowTaskQueues": {
+    "provisionPersonalMailboxWorkflow": "workers.interactive-requests.v1",
+    "provisionRoomMailboxWorkflow": "workers.bulk-requests.v1"
+  },
+  "clients": [
+    {
+      "id": "client-a",
+      "certificateFingerprints": ["REPLACE_WITH_CLIENT_A_CERTIFICATE_SHA256"],
+      "workflowTypes": ["provisionPersonalMailboxWorkflow"],
+      "workflowIdPrefix": "mailbox-client-a-"
+    },
+    {
+      "id": "client-b",
+      "certificateFingerprints": ["REPLACE_WITH_CLIENT_B_CERTIFICATE_SHA256"],
+      "workflowTypes": ["provisionRoomMailboxWorkflow"],
+      "workflowIdPrefix": "mailbox-client-b-"
+    }
+  ],
+  "workerCertificateFingerprints": ["REPLACE_WITH_WORKER_CERTIFICATE_SHA256"],
+  "readerCertificateFingerprints": ["REPLACE_WITH_READER_CERTIFICATE_SHA256"],
+  "systemCertificateFingerprints": ["REPLACE_WITH_SYSTEM_CERTIFICATE_SHA256"]
+}

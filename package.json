@@ -1,0 +1,64 @@
+{
+  "name": "automation-workflows",
+  "version": "0.8.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "workspaces": [
+    "viewer"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:external": "node scripts/dev.mjs --external-temporal",
+    "start": "node scripts/dev.mjs --no-watch",
+    "app:start": "node --env-file-if-exists=.env scripts/start-app.mjs",
+    "demo": "node --env-file-if-exists=.env demo/run.mjs",
+    "build": "node scripts/tasks.mjs build",
+    "build:production": "node scripts/tasks.mjs build-production",
+    "release:stage": "node scripts/stage-release.mjs",
+    "clean": "node scripts/tasks.mjs clean",
+    "test": "npm run build && npm run test:unit && npm run test:ui",
+    "test:unit": "node --import tsx --test test/unit/*.test.ts test/viewer/*.test.mjs test/tooling/*.test.mjs",
+    "test:ui": "vitest run --config vitest.config.ts",
+    "test:integration": "npm run build && node --import tsx --test --test-concurrency=1 test/integration/*.test.ts && node --import tsx --test test/viewer/*.integration.mjs",
+    "test:browser": "playwright test",
+    "check": "npm run format:check && npm run lint && npm run build && npm run test:unit && npm run test:ui",
+    "ci": "npm run check && npm run test:integration",
+    "typecheck": "node scripts/tasks.mjs typecheck",
+    "lint": "eslint . && node scripts/check-boundaries.mjs",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "temporal:start": "node scripts/temporal.mjs",
+    "inspect:workers": "node --import tsx scripts/worker-inventory.ts",
+    "inspect:queues": "node --import tsx scripts/queue-inventory.ts",
+    "build:temporal-server": "node scripts/temporal-server.mjs",
+    "dev:security": "node scripts/dev.mjs --security --no-watch",
+    "test:security": "node scripts/temporal-server.mjs --test && npm run build:temporal-server && npm run build && node --import tsx --test test/security/*.test.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@temporalio/testing": "1.24.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.12",
+    "@types/node": "26.6.6",
+    "chokidar": "6.0.0",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.0.2"
+  },
+  "dependencies": {
+    "@temporalio/activity": "1.24.0",
+    "@temporalio/client": "1.24.0",
+    "@temporalio/common": "1.24.0",
+    "@temporalio/worker": "1.24.0",
+    "@temporalio/workflow": "1.24.0"
+  }
+}

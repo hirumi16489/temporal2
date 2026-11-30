@@ -1,0 +1,15 @@
+{
+  "requestId": "example-room",
+  "identity": "room@example.invalid",
+  "kind": "ROOM",
+  "displayName": "Demo room",
+  "configuration": {
+    "aliases": [],
+    "retention": "standard",
+    "owner": "demo-owner"
+  },
+  "room": {
+    "location": "Demo office",
+    "capacity": 8
+  }
+}

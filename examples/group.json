@@ -1,0 +1,15 @@
+{
+  "requestId": "example-group",
+  "identity": "group@example.invalid",
+  "kind": "GROUP",
+  "displayName": "Demo group",
+  "configuration": {
+    "aliases": [],
+    "retention": "standard",
+    "owner": "demo-owner"
+  },
+  "group": {
+    "identity": "demo-distribution",
+    "members": ["demo-member"]
+  }
+}

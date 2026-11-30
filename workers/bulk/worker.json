@@ -1,0 +1,17 @@
+{
+  "taskQueue": "workers.bulk-requests.v1",
+  "workflows": {
+    "provisionRoomMailboxWorkflow": "mailbox/workflows/room",
+    "provisionGroupMailboxWorkflow": "mailbox/workflows/group"
+  },
+  "activities": {
+    "prepareMailboxProvisioning": "mailbox/activities/prepare",
+    "provisionMailbox": "mailbox/activities/provision",
+    "checkMailboxReadiness": "mailbox/activities/readiness",
+    "configureMailbox": "mailbox/activities/configure",
+    "provisionMailboxDistributionGroup": "mailbox/activities/distribution-group"
+  },
+  "workflowSlots": 8,
+  "activitySlots": 2,
+  "localReplicas": 1
+}

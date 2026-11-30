@@ -1,0 +1,256 @@
+{
+  "dependencies": [
+    {
+      "workspace": "automation-workflows",
+      "section": "dependencies",
+      "package": "@temporalio/activity",
+      "version": "1.24.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "dependencies",
+      "package": "@temporalio/client",
+      "version": "1.24.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "dependencies",
+      "package": "@temporalio/common",
+      "version": "1.24.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "dependencies",
+      "package": "@temporalio/worker",
+      "version": "1.24.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "dependencies",
+      "package": "@temporalio/workflow",
+      "version": "1.24.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "@eslint/js",
+      "version": "10.0.1"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "@playwright/test",
+      "version": "1.65.1"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "@temporalio/testing",
+      "version": "1.24.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "@testing-library/react",
+      "version": "16.3.3"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "@testing-library/user-event",
+      "version": "14.6.12"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "@types/node",
+      "version": "26.6.6"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "chokidar",
+      "version": "6.0.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "eslint",
+      "version": "10.15.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "globals",
+      "version": "17.14.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "jsdom",
+      "version": "31.0.1"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "prettier",
+      "version": "3.10.1"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "tsx",
+      "version": "4.23.15"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "typescript",
+      "version": "6.0.3"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "typescript-eslint",
+      "version": "8.73.0"
+    },
+    {
+      "workspace": "automation-workflows",
+      "section": "devDependencies",
+      "package": "vitest",
+      "version": "5.0.2"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "@radix-ui/react-dialog",
+      "version": "1.3.1"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "@radix-ui/react-slot",
+      "version": "1.5.0"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "@tanstack/react-query",
+      "version": "5.108.0"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "class-variance-authority",
+      "version": "0.7.1"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "dagre",
+      "version": "0.8.5"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "lucide-react",
+      "version": "0.563.0"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "react",
+      "version": "19.3.0"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "react-dom",
+      "version": "19.3.0"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "react-router-dom",
+      "version": "7.18.5"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "reactflow",
+      "version": "11.11.4"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "dependencies",
+      "package": "tailwind-merge",
+      "version": "3.7.0"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "@tailwindcss/vite",
+      "version": "4.3.5"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "@types/dagre",
+      "version": "0.7.52"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "@types/react",
+      "version": "19.3.0"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "@types/react-dom",
+      "version": "19.3.0"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "@vitejs/plugin-react",
+      "version": "6.2.1"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "autoprefixer",
+      "version": "7.2.6"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "postcss",
+      "version": "8.5.33"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "tailwindcss",
+      "version": "4.3.5"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "tailwindcss-animate",
+      "version": "1.0.7"
+    },
+    {
+      "workspace": "@platform/workflow-viewer",
+      "section": "devDependencies",
+      "package": "vite",
+      "version": "8.3.8"
+    }
+  ]
+}
